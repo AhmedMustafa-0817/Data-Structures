@@ -192,30 +192,38 @@ class AVLTree
     }
     else
     {
-        // Node with 0 or 1 child
-        if(current->left == NULL || current->right == NULL)
+        // CASE 1: Node has no child
+		if(current->left == NULL && current->right == NULL)
         {
-            node *temp = (current->left != NULL) ? current->left : current->right;
-            // No child
-            if(temp == NULL)
-            {
-                temp = current;
-                current = NULL;
-            }
-            // One child
-            else
-            {
-                *current = *temp;
-            }
-            delete temp;
+            delete current;
+            return NULL;
         }
-        // Node with 2 children
+
+        // CASE 2: Node has only one child (right) 
+        else if(current->left == NULL)
+        {
+            node *temp = current->right;
+            delete current;
+            return temp;
+        }
+
+        // CASE 2: Node has only one child (left)
+        else if(current->right == NULL)
+        {
+            node *temp = current->left;
+            delete current;
+            return temp;
+        }
+
+        // CASE 3: Node has two children. 
+        // Here we're moving to the right subtree, and choosing the leftmost i.e. the smallest
+        // value from that subtree. Then we'll replace it with the value of the node to delete.
         else
         {
             node *temp = MinValueNode(current->right);
             current->data = temp->data;
             current->right = DeleteNode(current->right, temp->data);
-        }
+        }				
     }
 
     // If tree had only one node
