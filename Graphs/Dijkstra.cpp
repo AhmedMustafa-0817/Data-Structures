@@ -84,43 +84,39 @@ public:
          adj[v][u] = w;
      }
 
-     void Dijkstra(int start) {
-         int dist[100];
+    void Dijkstra(int start) {
+        int dist[100];
 
-         for(int i=0; i<n; i++)
-             dist[i] = 9999;
+        for(int i=0; i<n; i++)
+            dist[i] = 9999;
 
-         PriorityQueue pq;
-         dist[start] = 0;
-         pq.Enqueue(start, 0);
+        PriorityQueue pq;
+        dist[start] = 0;
+        pq.Enqueue(start, 0);
 
-         while(!pq.Empty()) {
-             int node = pq.Dequeue();
-
-             for(int i=0; i<n; i++) {
-                 if(adj[node][i] != 9999 &&
-                    dist[node] + adj[node][i] < dist[i]) {
-
-                      dist[i] = dist[node] + adj[node][i];
-                      pq.Enqueue(i, dist[i]);
-                  }
-             }
-         }
-
-         for(int i=0; i<n; i++)
-             cout << start << " to " << i << " = " << dist[i] << endl;
-     }
+        while(!pq.Empty()) {
+            int node = pq.Dequeue();
+            for(int i=0; i<n; i++) {
+                if(adj[node][i] != 9999 && dist[node] + adj[node][i] < dist[i]) {
+                    dist[i] = dist[node] + adj[node][i];
+                    pq.Enqueue(i, dist[i]);
+                }
+            }
+        }
+        for(int i=0; i<n; i++)
+            cout << start << " to " << i << " = " << dist[i] << endl;
+    }
 };
 
 int main() {
     Graph g(5);
 
-     g.addEdge(0, 1, 4);
-     g.addEdge(0, 2, 1);
-     g.addEdge(2, 1, 2);
-     g.addEdge(1, 3, 1);
-     g.addEdge(2, 3, 5);
-     g.addEdge(3, 4, 3);
+    g.addEdge(0, 1, 4);
+    g.addEdge(0, 2, 1);
+    g.addEdge(2, 1, 2);
+    g.addEdge(1, 3, 1);
+    g.addEdge(2, 3, 5);
+    g.addEdge(3, 4, 3);
 
-     g.Dijkstra(0);
+    g.Dijkstra(0);
 }
